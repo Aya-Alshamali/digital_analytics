@@ -242,7 +242,7 @@
   if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function () { if (FN.onVoices) FN.onVoices(); };
 
   /** FN.readable(el): the text a person would read out — skips buttons, chips, labels and icons. */
-  var SKIP = "button, svg, select, input, textarea, .chips, .src, .legend, .slide-ref, .num, .tabs, .next-bar, .seg, .row, footer, details:not([open]) > :not(summary), [aria-hidden=true]";
+  var SKIP = "button, figure, svg, select, input, textarea, .chips, .src, .legend, .slide-ref, .num, .tabs, .next-bar, .seg, .row, footer, details:not([open]) > :not(summary), [aria-hidden=true]";
   var BLOCK = /^(P|LI|H1|H2|H3|H4|DT|DD|DIV|SECTION|ARTICLE|BLOCKQUOTE|TR|HEADER)$/;
   FN.readable = function (el) {
     var out = [];

@@ -28,6 +28,9 @@
     xp: 0, badges: [],
     regexSolved: {},             // Regex Lab: exerciseId → time solved
     regexDrafts: {},             // Regex Lab: exerciseId → what you last typed
+    sqlSolved: {},               // SQL Lab: exerciseId → time solved
+    sqlDrafts: {},               // SQL Lab: exerciseId → what you last typed
+    sqlPlay: "",                 // SQL Lab: the last query in the playground
     streakEnabled: false,        // optional, OFF by default (no guilt mechanics)
     studyLog: {},                // "2026-11-07" → minutes of finished focus sessions
     goals: { dailyMinutes: 20 },

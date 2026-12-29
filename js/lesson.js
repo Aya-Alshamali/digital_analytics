@@ -130,6 +130,8 @@
           '<header><span class="num">Note ' + (k + 1) + "</span><h3>" + esc(n.heading) + "</h3>" + FN.slideChips(n.slides) + "</header>" +
           ((n.fromSlides || []).length ? '<div class="from">' + FN.badgeSlides + "<ul>" + n.fromSlides.map(function (f) { return "<li>" + esc(f.text) + ' <button class="slide-ref" data-slide="' + f.slide + '">(slide ' + f.slide + ")</button></li>"; }).join("") + "</ul></div>" : "") +
           '<div class="explain">' + FN.badgeAI + body + "</div>" +
+          // Runnable SQL (Chapter 5): the button opens the query in the SQL Lab.
+          (n.code || []).map(function (c) { var q = FN.sqlLab.QUERIES[c]; return '<figure class="sq-fig"><figcaption>' + esc(q.name) + '</figcaption><pre class="code">' + esc(q.sql) + '</pre><button class="btn btn-soft" data-sql="' + esc(c) + '">' + FN.icon("play") + " Open in SQL Lab</button></figure>"; }).join("") +
           ((n.definitions || []).length && noteMode !== "exam" ? '<div class="defs"><h4>' + FN.icon("book-a") + " Definitions</h4><dl>" + n.definitions.map(function (d) { return "<dt>" + esc(d.term) + "</dt><dd>" + esc(d.def) + "</dd>"; }).join("") + "</dl></div>" : "") +
           ((n.keyFacts || []).length ? '<div class="facts"><h4>' + FN.icon("key-round") + " Key facts</h4><ul>" + n.keyFacts.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "") +
           ((n.examples || []).length && noteMode !== "exam" ? '<div class="facts"><h4>' + FN.icon("globe") + " Examples</h4><ul>" + n.examples.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "") +
@@ -369,6 +371,8 @@
         render(); return;
       }
       var fa = e.target.closest("[data-focus-at]"); if (fa) { FN.focus.open(cur.topic, +fa.dataset.focusAt); return; }
+      var sq = e.target.closest("[data-sql]");
+      if (sq) { FN.sqlLab.open(FN.sqlLab.QUERIES[sq.dataset.sql].sql); return; }
       var sp = e.target.closest("[data-speak]");
       if (sp) { readAloud(sp, document.getElementById("sec-" + sp.dataset.speak)); return; }
       var un = e.target.closest("[data-unhl]");

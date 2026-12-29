@@ -9,7 +9,7 @@ const root = path.join(__dirname, "..");
 const ctx = { window: {}, console };
 ctx.globalThis = ctx.window;
 vm.createContext(ctx);
-for (const f of ["js/schema.js", "data/slides.js", "data/slides-ch3.js", "data/ch1.js", "data/ch2a.js", "data/ch2b.js", "data/ch3a.js", "data/ch3b.js"]) {
+for (const f of ["js/schema.js", "data/slides.js", "data/slides-ch3.js", "data/slides-ch5.js", "data/ch1.js", "data/ch2a.js", "data/ch2b.js", "data/ch3a.js", "data/ch3b.js", "data/ch5a.js", "data/ch5b.js"]) {
   const p = path.join(root, f);
   if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
 }
@@ -36,6 +36,15 @@ for (const part of parts) {
         const n = samples.filter(s => re.test(s)).length;
         if (n === 0 || n === samples.length) errors.push(`${part.chapter}/${t.id}: regex challenge ${i + 1} matches ${n} of ${samples.length} samples (needs some, not all)`);
       });
+    }
+    // Chapter 5: "From your slides" text must really be on that slide (spaces and quote marks aside).
+    if (part.chapter === "ch5") {
+      const plain = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const deck = W.FN_SEED_SLIDES.find(d => d.id === "ch5");
+      t.notes.forEach(n => (n.fromSlides || []).forEach(f => {
+        const s = deck.slides.find(x => x.n === f.slide);
+        if (!plain([s.title].concat(s.text).join(" ")).includes(plain(f.text))) errors.push(`${n.id}: not on slide ${f.slide}: ${f.text}`);
+      }));
     }
     const levels = new Set((t.quiz || []).map(q => q.difficulty));
     if (levels.size < 3) errors.push(`${part.chapter}/${t.id}: quiz should cover easy, medium and hard`);

@@ -109,6 +109,9 @@ Every interactive control and what it does. The site records nothing about who v
 | Practice | Start | Topic or final quiz |
 | Regex Lab | Tool, Load an example, symbol chips, Pattern, Test values | Re-tests every value as you type; highlights the matched part and shows $1, $2… |
 | Regex Lab | Exercise dots 1–8, Check (or Enter), Hint, Show the slide answer, Open in playground, Previous/Next | Grades your pattern against must-match / must-not-match values; solving one gives +10 XP once |
+| SQL Lab | Load a query, SQL chips, Run (or Ctrl/⌘ + Enter) | Runs the query on the practice data and shows the result table, or the error with a tip |
+| SQL Lab | Exercise dots 1–12, Check, Hint, Show answer, Start again, Previous/Next | Compares your result with the model answer; solving one gives +10 XP once |
+| Notes (Chapter 5) | Open in SQL Lab | Opens that query in the playground and runs it |
 | Planner | Create plan, Open timer, Take a break | Plan list / dialogs |
 | Settings | Sliders, selects, switches (incl. Panels: collapse sidebar / hide chapters) | Applies instantly |
 | Settings | Export progress / Reset progress → confirm | Downloads .json / wipes progress |

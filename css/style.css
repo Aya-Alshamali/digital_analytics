@@ -563,3 +563,20 @@ body.in-focus .app { visibility: hidden; }
 .rx-nav { justify-content: space-between; }
 @media (max-width: 600px) { .rx-table th:nth-child(2), .rx-table td:nth-child(2) { display: none; } }
 .rx-big { font-size: 1.1rem; line-height: 1.5; padding: 14px 16px; min-height: 64px; resize: none; overflow: hidden; word-break: break-all; border-width: 2px; }
+
+/* ---------- SQL Lab (js/sql-lab.js; reuses the .rx-* styles above) ---------- */
+.sq-note { display: flex; gap: 8px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--sage-50); border: 1px solid var(--line); font-size: .9rem; margin: 0 0 14px; }
+.sq-note svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.sq-code { font-size: .9rem; line-height: 1.55; white-space: pre; overflow: auto; tab-size: 2; border-width: 2px; min-height: 120px; }
+.sq-scroll { overflow: auto; max-height: 420px; margin: 10px 0 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.sq-table { border-collapse: collapse; font-size: .85rem; min-width: 100%; }
+.sq-table th, .sq-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sq-table th { position: sticky; top: 0; background: var(--sage-50); white-space: nowrap; }
+.sq-table .n { font-variant-numeric: tabular-nums; } .sq-table .rn { color: var(--muted); width: 1%; }
+.sq-table .nul { color: var(--muted); font-style: italic; }
+.sq-table .nest { display: block; max-width: 340px; max-height: 84px; overflow: auto; font-size: .75rem; word-break: break-all; }
+.sq-err { margin: 10px 0; } .sq-err span { overflow-wrap: anywhere; }
+.sq-details { margin-top: 10px; } .sq-details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.sq-schema { list-style: none; padding: 0; margin: 6px 0; font-size: .88rem; } .sq-schema li { padding: 3px 0 3px calc(var(--d) * 22px); }
+.sq-fig { margin: 12px 0; } .sq-fig figcaption { font-size: .85rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.sq-fig .code, .rx-answer .code { font-size: .82rem; white-space: pre; margin: 0 0 8px; }

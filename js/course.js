@@ -5,9 +5,9 @@
      This file builds that course and answers questions like "which topic
      has id c2t3?", "give me slide 14 of chapter 2" or "which chapter is
      the student studying right now?".
-       - Chapters 1 and 2 come from the data files (data/*.js).
+       - Chapters 1, 2, 3 and 5 come from the data files (data/*.js).
        - Extra chapters the student uploads (Chapters page → "Add a chapter")
-         are stored in IndexedDB and appended here as Chapter 3, 4, …
+         are stored in IndexedDB and appended here with the next free number (4, 6, 7, …).
    FEATURES: FN.courses.load(), .active(), .chapters(), .activeChapter(),
      .setChapter(), .addChapters(), .removeChapter(), .find(), .slide(),
      .topics(), .finalQuiz().
@@ -32,7 +32,7 @@
       if (!ch) { ch = { id: p.chapter, deck: p.chapter, title: p.title, topics: [] }; chapters.push(ch); }
       ch.topics = ch.topics.concat(p.topics);
     });
-    var titles = { ch1: "Chapter 1 · Introduction to Web / Digital Analytics", ch2: "Chapter 2 · The Technical Essentials of Web Analytics", ch3: "Chapter 3 · Regular Expressions for GA4 and GTM" };
+    var titles = { ch1: "Chapter 1 · Introduction to Web / Digital Analytics", ch2: "Chapter 2 · The Technical Essentials of Web Analytics", ch3: "Chapter 3 · Regular Expressions for GA4 and GTM", ch5: "Chapter 5 · Using BigQuery with GA4" };
     chapters.forEach(function (c) { if (titles[c.id]) c.title = titles[c.id]; });
     return {
       id: "dsma", origin: "sample",
@@ -49,7 +49,9 @@
       if (!deck) return;
       ch.pack = pack.id;
       ch.uploaded = true;
-      ch.title = "Chapter " + (course.chapters.length + 1) + " · " + deck.name.replace(/\.(pptx|pdf)$/i, "");
+      var n = 1, used = course.chapters.map(function (c) { return parseInt(c.title.replace("Chapter ", ""), 10); });
+      while (used.indexOf(n) >= 0) n++;   // the first free number (Chapter 5 is built in, 4 is not)
+      ch.title = "Chapter " + n + " · " + deck.name.replace(/\.(pptx|pdf)$/i, "");
       course.decks.push(deck);
       course.chapters.push(ch);
     });

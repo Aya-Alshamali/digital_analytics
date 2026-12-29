@@ -48,7 +48,8 @@ The chat panel can use a free AI chatbot from **Groq** (no billing, ever). It wo
 | `js/pages.js` | Sidebar pages (dashboard, chapters, slides, notes, visual, practice, flashcards, planner, progress, settings) and the middle outline |
 | `js/app.js` | Startup, router, resume-where-I-left-off |
 | `data/slides.js` | Text, speaker notes and pictures extracted from your two .pptx files |
-| `data/ch1.js`, `data/ch2a.js`, `data/ch2b.js` | Lesson content written from those slides |
+| `data/ch1.js`, `data/ch2a.js`, `data/ch2b.js`, `data/ch3a.js`, `data/ch3b.js`, `data/ch5a.js`, `data/ch5b.js` | Lesson content written from those slides (`data/slides-ch5.js` holds the Chapter 5 slides) |
+| `js/sql-lab.js`, `js/sql-engine.js`, `js/sql-data.js` | SQL Lab: the page, the small BigQuery-style engine, and the invented practice data |
 | `assets/slides/` | Pictures taken from the decks |
 | `server.js` | Tiny local web server (serves these files only) |
 | `tests/` | `validate-seed.js` (content checks) and `check.js` (logic self-check) |
@@ -107,7 +108,7 @@ Read aloud is built on free, open tools (also listed in Settings → Credits):
 - On first visit the dashboard and the chapters column ask **which chapter** to study.
 - Switch any time with the **Chapter ▾** picker at the top of the chapters column, or on the **Chapters** page.
 - Each chapter ends with a **chapter quiz**; the **final course quiz** covers all chapters.
-- **Add a chapter** (Chapters page): upload the next chapter's .pptx/.pdf and it becomes Chapter 3, 4, … of the same course. Added chapters can be removed; Chapters 1 and 2 cannot.
+- **Add a chapter** (Chapters page): upload the next chapter's .pptx/.pdf and it gets the next free chapter number (4, 6, 7, …) in the same course. Added chapters can be removed; the built-in ones cannot.
 
 ## Hiding panels
 

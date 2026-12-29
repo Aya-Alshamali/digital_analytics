@@ -59,7 +59,7 @@
     root.addEventListener("click", function (e) {
       var c = e.target.closest("[data-choose]"); if (c) { chooseChapter(c.dataset.choose, true); return; }
       var d = e.target.closest("[data-del-pack]"); if (!d) return;
-      FN.modal("<h3>Remove “" + esc(d.dataset.title) + "”?</h3><p>This removes the chapter you added and its slides from this device. Chapters 1 and 2 are not affected. This cannot be undone.</p><div class=\"row\"><button class=\"btn btn-ghost\" data-close>Cancel</button><button class=\"btn btn-primary danger\" id=\"confirmDel\">Remove chapter</button></div>", function (m) {
+      FN.modal("<h3>Remove “" + esc(d.dataset.title) + "”?</h3><p>This removes the chapter you added and its slides from this device. The built-in chapters are not affected. This cannot be undone.</p><div class=\"row\"><button class=\"btn btn-ghost\" data-close>Cancel</button><button class=\"btn btn-primary danger\" id=\"confirmDel\">Remove chapter</button></div>", function (m) {
         m.querySelector("#confirmDel").onclick = function () {
           FN.courses.removeChapter(d.dataset.delPack).then(function () {
             if (!FN.courses.activeChapter()) FN.courses.setChapter(null);

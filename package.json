@@ -5,6 +5,6 @@
   "description": "FocusNest — ADHD-friendly learning for Digital and Social Media Analytics",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/validate-seed.js && node tests/check.js"
+    "test": "node tests/validate-seed.js && node tests/check.js && node tests/regex-lab-check.js && node tests/sql-lab-check.js"
   }
 }
